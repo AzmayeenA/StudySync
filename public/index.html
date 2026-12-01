@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>StudySync | Student Workspace</title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+
+<section id="auth-view" class="auth">
+
+    <div class="hero">
+        <a class="brand" href="#">
+            <b>S</b> StudySync
+        </a>
+
+        <div class="hero-copy">
+            <small>YOUR ACADEMIC SPACE</small>
+
+            <h1>
+                Make room for<br>
+                <i>what matters.</i>
+            </h1>
+
+            <p>
+                Keep your courses, assignments, and deadlines
+                in one calm, organized place.
+            </p>
+
+            <span class="tag">
+                ● A little more focus. A lot less stress.
+            </span>
+        </div>
+
+        <footer>
+            Plan thoughtfully. Learn confidently.
+        </footer>
+    </div>
+
+    <div class="auth-panel">
+
+        <div class="mobile-brand">
+            <b>S</b> StudySync
+        </div>
+
+        <div class="auth-box">
+
+            <small id="auth-eyebrow">WELCOME BACK</small>
+
+            <h2 id="auth-title">Sign in to StudySync</h2>
+
+            <p id="auth-subtitle">
+                Your academic workspace is waiting for you.
+            </p>
+
+            <form id="auth-form">
+
+                <label id="name-wrap" class="hide">
+                    Full name
+                    <input id="name" autocomplete="name">
+                </label>
+
+                <label>
+                    Email address
+                    <input
+                        id="email"
+                        type="email"
+                        required
+                        autocomplete="email"
+                        placeholder="you@example.com"
+                    >
+                </label>
+
+                <label>
+                    Password
+                    <input
+                        id="password"
+                        type="password"
+                        required
+                        autocomplete="current-password"
+                        placeholder="At least 8 characters"
+                    >
+                </label>
+
+                <button
+                    class="primary wide"
+                    id="auth-submit"
+                >
+                    Sign in →
+                </button>
+
+            </form>
+
+            <p class="switch">
+                <span id="switch-copy">New to StudySync?</span>
+
+                <button
+                    id="switch-auth"
+                    class="link"
+                    type="button"
+                >
+                    Create an account
+                </button>
+            </p>
+
+            <small class="muted">
+                Secure access to your personal academic workspace.
+            </small>
+
+        </div>
+    </div>
+
+</section>
+
+
+<section id="app-view" class="app hide">
+
+    <aside class="sidebar">
+
+        <a class="brand" href="#">
+            <b>S</b> StudySync
+        </a>
+
+        <small class="side-label">WORKSPACE</small>
+
+        <nav>
+            <button class="nav active" data-page="overview">
+                ⌂ &nbsp; Overview
+            </button>
+
+            <button class="nav" data-page="assignments">
+                ▤ &nbsp; Assignments
+            </button>
+
+            <button class="nav" data-page="courses">
+                ▦ &nbsp; My courses
+            </button>
+        </nav>
+
+        <div class="side-bottom">
+
+            <div class="person">
+                <span id="avatar">S</span>
+
+                <div>
+                    <strong id="profile-name">Student</strong>
+                    <small id="profile-email">student@example.com</small>
+                </div>
+            </div>
+
+            <button id="logout" class="link" type="button">
+                ↪ Sign out
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <main>
+
+        <header>
+            <div>
+                <small id="today-label">YOUR WORKSPACE</small>
+                <h1 id="page-title">Good to see you.</h1>
+            </div>
+
+            <button id="quick-add" class="primary">
+                ＋ New assignment
+            </button>
+        </header>
+
+
+        <div id="overview-page" class="page">
+
+            <section class="banner">
+                <small>A FRESH START</small>
+
+                <h2>
+                    Small steps add up<br>
+                    to big progress.
+                </h2>
+
+                <p>
+                    Stay on top of your work, one task at a time.
+                </p>
+            </section>
+
+
+            <section class="stats">
+
+                <article>
+                    <small>TOTAL ASSIGNMENTS</small>
+                    <strong id="stat-total">0</strong>
+                    <p>Across all your courses</p>
+                </article>
+
+                <article>
+                    <small>DUE SOON</small>
+                    <strong id="stat-due">0</strong>
+                    <p>Due in the next 7 days</p>
+                </article>
+
+                <article>
+                    <small>COMPLETED</small>
+                    <strong id="stat-completed">0</strong>
+                    <p>Tasks you've finished</p>
+                </article>
+
+                <article>
+                    <small>YOUR COURSES</small>
+                    <strong id="stat-courses">0</strong>
+                    <p>Courses you're taking</p>
+                </article>
+
+            </section>
+
+
+            <section class="card">
+
+                <div class="section-head">
+                    <div>
+                        <small>STAY ON TRACK</small>
+                        <h2>Upcoming assignments</h2>
+                    </div>
+
+                    <button class="link" data-go="assignments">
+                        View all →
+                    </button>
+                </div>
+
+                <div id="upcoming-list" class="list">
+                    <p class="empty">
+                        Your assignments will appear here once you add them.
+                    </p>
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <div id="assignments-page" class="page hide">
+
+            <section class="card">
+
+                <div class="section-head">
+                    <div>
+                        <small>YOUR TASKS</small>
+                        <h2>All assignments</h2>
+                    </div>
+
+                    <button class="primary" data-add="assignment">
+                        ＋ Add assignment
+                    </button>
+                </div>
+
+                <div id="all-assignments" class="list"></div>
+
+            </section>
+
+        </div>
+
+
+        <div id="courses-page" class="page hide">
+
+            <section class="card">
+
+                <div class="section-head">
+                    <div>
+                        <small>YOUR CLASSES</small>
+                        <h2>My courses</h2>
+                    </div>
+
+                    <button class="primary" data-add="course">
+                        ＋ Add course
+                    </button>
+                </div>
+
+                <div id="course-list" class="courses"></div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</section>
+
+
+<dialog id="item-dialog">
+
+    <form id="item-form">
+
+        <div class="section-head">
+
+            <div>
+                <small id="modal-eyebrow">NEW ITEM</small>
+                <h2 id="modal-title">Add assignment</h2>
+            </div>
+
+            <button
+                type="button"
+                id="close-modal"
+                class="close"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div id="assignment-fields">
+
+            <label>
+                Assignment title
+                <input
+                    id="assignment-title"
+                    required
+                    placeholder="e.g. Research paper"
+                >
+            </label>
+
+            <label>
+                Course
+                <select id="assignment-course" required>
+                    <option value="">Choose a course</option>
+                </select>
+            </label>
+
+            <div class="two">
+
+                <label>
+                    Due date <small>(optional)</small>
+                    <input id="assignment-due" type="date">
+                </label>
+
+                <label>
+                    Priority
+                    <select id="assignment-priority">
+                        <option>Medium</option>
+                        <option>High</option>
+                        <option>Low</option>
+                    </select>
+                </label>
+
+            </div>
+
+        </div>
+
+
+        <div id="course-fields" class="hide">
+
+            <label>
+                Course name
+                <input
+                    id="course-name"
+                    placeholder="e.g. Computer Science"
+                >
+            </label>
+
+        </div>
+
+
+        <div class="actions">
+
+            <button
+                type="button"
+                id="cancel-modal"
+                class="secondary"
+            >
+                Cancel
+            </button>
+
+            <button class="primary">
+                Save
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+
+<div id="toast" role="status"></div>
+
+<script src="/js/app.js"></script>
+
+</body>
+</html>
