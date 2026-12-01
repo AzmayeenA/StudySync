@@ -10,7 +10,8 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
-    "test": "echo \"Tests will be added in the testing sprint\""
+    "test": "jest --verbose",
+    "test:coverage": "jest --coverage"
   },
   "repository": {
     "type": "git",
@@ -30,5 +31,8 @@
     "express": "^5.2.1",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.10.2"
+  },
+  "devDependencies": {
+    "jest": "^30.5.2"
   }
 }
