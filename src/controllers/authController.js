@@ -78,6 +78,23 @@ const registerUser = async (req, res) => {
 };
 
 
+// Return the currently authenticated student's basic profile.
+const getCurrentUser = async (req, res) => {
+    try {
+        const user = await User.findById(req.userId).select("name email");
+        if (!user) {
+            return res.status(401).json({ message: "Your account could not be found. Please sign in again." });
+        }
+        return res.status(200).json({
+            user: { id: user._id, name: user.name, email: user.email }
+        });
+    } catch (error) {
+        console.error("Session validation error:", error);
+        return res.status(500).json({ message: "Server error while restoring your session." });
+    }
+};
+
+
 // Log in an existing student
 const loginUser = async (req, res) => {
     try {
@@ -152,5 +169,6 @@ const loginUser = async (req, res) => {
 
 module.exports = {
     registerUser,
-    loginUser
+    loginUser,
+    getCurrentUser
 };

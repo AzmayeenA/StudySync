@@ -2,11 +2,16 @@ jest.mock("../src/models/Course", () => ({
     create: jest.fn(),
     find: jest.fn(),
     findOneAndUpdate: jest.fn(),
-    findOneAndDelete: jest.fn()
+    findOne: jest.fn(),
+    deleteOne: jest.fn()
+}));
+jest.mock("../src/models/Assignment", () => ({
+    countDocuments: jest.fn()
 }));
 
 const Course = require("../src/models/Course");
-const { createCourse } = require("../src/controllers/courseController");
+const Assignment = require("../src/models/Assignment");
+const { createCourse, deleteCourse } = require("../src/controllers/courseController");
 
 const makeResponse = () => {
     const res = {};
@@ -85,4 +90,34 @@ describe("courseController", () => {
             }
         }
     );
+
+    test("prevents deleting a course that still has assignments", async () => {
+        Course.findOne.mockResolvedValue({ _id: "507f1f77bcf86cd799439011" });
+        Assignment.countDocuments.mockResolvedValue(2);
+        const req = { params: { id: "507f1f77bcf86cd799439011" }, userId: "student-123" };
+        const res = makeResponse();
+
+        await deleteCourse(req, res);
+
+        expect(res.status).toHaveBeenCalledWith(409);
+        expect(Course.deleteOne).not.toHaveBeenCalled();
+    });
+
+    test("deletes an empty course owned by the signed-in user", async () => {
+        Course.findOne.mockResolvedValue({ _id: "507f1f77bcf86cd799439011" });
+        Assignment.countDocuments.mockResolvedValue(0);
+        Course.deleteOne.mockResolvedValue({ deletedCount: 1 });
+        const req = { params: { id: "507f1f77bcf86cd799439011" }, userId: "student-123" };
+        const res = makeResponse();
+
+        await deleteCourse(req, res);
+
+        expect(Assignment.countDocuments).toHaveBeenCalledWith({
+            course: "507f1f77bcf86cd799439011",
+            user: "student-123"
+        });
+        expect(Course.deleteOne).toHaveBeenCalled();
+        expect(res.status).toHaveBeenCalledWith(200);
+    });
+
 });

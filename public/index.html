@@ -43,6 +43,8 @@
 
     <div class="auth-panel">
 
+        <button id="auth-theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme">☾ <span>Dark mode</span></button>
+
         <div class="mobile-brand">
             <b>S</b> StudySync
         </div>
@@ -118,6 +120,41 @@
 
 
 <section id="app-view" class="app hide">
+    <div class="ambient-stars ambient-stars-global" aria-hidden="true">
+        <span class="ambient-star">✦</span>
+        <span class="ambient-star">✦</span>
+        <span class="ambient-star">✦</span>
+        <span class="ambient-star">✦</span>
+        <span class="ambient-star">✦</span>
+        <span class="ambient-star">✦</span>
+        <span class="ambient-star">✦</span>
+        <span class="ambient-star">✦</span>
+        <span class="ambient-star">✦</span>
+        <span class="ambient-star">✦</span>
+        <span class="ambient-star">✦</span>
+        <span class="ambient-star">✦</span>
+        <span class="ambient-star">✦</span>
+        <span class="ambient-star">✦</span>
+        <span class="ambient-star">✦</span>
+        <span class="ambient-star">✦</span>
+        <span class="ambient-star">✦</span>
+        <span class="ambient-star">✦</span>
+        <span class="ambient-star">✦</span>
+        <span class="ambient-star">✦</span>
+        <span class="ambient-star">✦</span>
+        <span class="ambient-star">✦</span>
+        <span class="ambient-star">✦</span>
+        <span class="ambient-star">✦</span>
+        <span class="ambient-star">✦</span>
+        <span class="ambient-star">✦</span>
+        <span class="ambient-star">✦</span>
+        <span class="ambient-star">✦</span>
+        <span class="ambient-star">✦</span>
+        <span class="ambient-star">✦</span>
+        <span class="ambient-star">✦</span>
+        <span class="ambient-star">✦</span>
+    </div>
+
 
     <aside class="sidebar">
 
@@ -138,6 +175,10 @@
 
             <button class="nav" data-page="courses">
                 ▦ &nbsp; My courses
+            </button>
+
+            <button class="nav" data-page="calendar">
+                ▦ &nbsp; Calendar
             </button>
         </nav>
 
@@ -169,15 +210,17 @@
                 <h1 id="page-title">Good to see you.</h1>
             </div>
 
-            <button id="quick-add" class="primary">
-                ＋ New assignment
-            </button>
+            <div class="header-actions">
+                <button id="app-theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme">☾ <span>Dark mode</span></button>
+                <button id="quick-add" class="primary">
+                    ＋ New assignment
+                </button>
+            </div>
         </header>
 
 
         <div id="overview-page" class="page">
-
-            <section class="banner">
+<section class="banner">
                 <small>A FRESH START</small>
 
                 <h2>
@@ -193,25 +236,25 @@
 
             <section class="stats">
 
-                <article>
+                <article class="stat-card stat-action" role="button" tabindex="0" data-stat-filter="all" aria-label="View all assignments">
                     <small>TOTAL ASSIGNMENTS</small>
                     <strong id="stat-total">0</strong>
                     <p>Across all your courses</p>
                 </article>
 
-                <article>
+                <article class="stat-card stat-action" role="button" tabindex="0" data-stat-filter="due" aria-label="View assignments due in the next 7 days">
                     <small>DUE SOON</small>
                     <strong id="stat-due">0</strong>
                     <p>Due in the next 7 days</p>
                 </article>
 
-                <article>
+                <article class="stat-card stat-action" role="button" tabindex="0" data-stat-filter="completed" aria-label="View completed assignments">
                     <small>COMPLETED</small>
                     <strong id="stat-completed">0</strong>
                     <p>Tasks you've finished</p>
                 </article>
 
-                <article>
+                <article class="stat-card stat-action" role="button" tabindex="0" data-stat-filter="courses" aria-label="View your courses">
                     <small>YOUR COURSES</small>
                     <strong id="stat-courses">0</strong>
                     <p>Courses you're taking</p>
@@ -219,6 +262,55 @@
 
             </section>
 
+            <section class="dashboard-grid">
+                <article class="card progress-card">
+                    <div class="section-head">
+                        <div>
+                            <small>YOUR MOMENTUM</small>
+                            <h2>Completion progress</h2>
+                        </div>
+                        <strong id="completion-percent" class="progress-percent">0%</strong>
+                    </div>
+                    <div class="progress-track" role="progressbar"
+                         aria-label="Assignment completion"
+                         aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
+                         id="completion-progress">
+                        <div id="completion-bar" class="progress-fill"></div>
+                    </div>
+                    <p id="completion-summary" class="progress-summary">No assignments yet. Add your first task to get started.</p>
+                    <div class="progress-legend">
+                        <span><i class="legend-dot completed-dot"></i>Completed <strong id="progress-completed">0</strong></span>
+                        <span><i class="legend-dot progress-dot"></i>In progress <strong id="progress-in-progress">0</strong></span>
+                        <span><i class="legend-dot pending-dot"></i>Pending <strong id="progress-pending">0</strong></span>
+                    </div>
+                </article>
+
+                <article class="card overdue-card">
+                    <div class="section-head">
+                        <div>
+                            <small>NEEDS ATTENTION</small>
+                            <h2>Overdue assignments</h2>
+                        </div>
+                        <span id="overdue-count" class="count-pill">0</span>
+                    </div>
+                    <div id="overdue-list" class="list">
+                        <p class="empty">You're all caught up.</p>
+                    </div>
+                </article>
+            </section>
+
+            <section class="card course-workload-card">
+                <div class="section-head">
+                    <div>
+                        <small>BY CLASS</small>
+                        <h2>Course workload</h2>
+                    </div>
+                    <button class="link" data-go="courses">Manage courses →</button>
+                </div>
+                <div id="course-workload" class="course-workload">
+                    <p class="empty">Your course workload will appear here.</p>
+                </div>
+            </section>
 
             <section class="card">
 
@@ -245,8 +337,7 @@
 
 
         <div id="assignments-page" class="page hide">
-
-            <section class="card">
+<section class="card">
 
                 <div class="section-head">
                     <div>
@@ -259,6 +350,10 @@
                     </button>
                 </div>
 
+                <div id="assignment-filter-bar" class="assignment-filter-bar hide">
+                    <span id="assignment-filter-label">Showing all assignments</span>
+                    <button type="button" class="link" id="clear-assignment-filter">Clear filter</button>
+                </div>
                 <div id="all-assignments" class="list"></div>
 
             </section>
@@ -266,9 +361,69 @@
         </div>
 
 
-        <div id="courses-page" class="page hide">
+        <div id="calendar-page" class="page hide">
+<div class="calendar-layout">
+            <section class="card calendar-card">
+                <div class="section-head calendar-heading">
+                    <div>
+                        <small>PLAN YOUR MONTH</small>
+                        <h2 id="calendar-month-label">December 2026</h2>
+                    </div>
+                    <div class="calendar-controls">
+                        <button type="button" class="secondary calendar-today" id="calendar-today">Today</button>
+                        <button type="button" class="secondary calendar-arrow" id="calendar-prev" aria-label="Previous month">‹</button>
+                        <button type="button" class="secondary calendar-arrow" id="calendar-next" aria-label="Next month">›</button>
+                    </div>
+                </div>
+                <div class="calendar-legend" aria-label="Assignment status legend">
+                    <span><i class="calendar-dot pending-dot"></i>Pending</span>
+                    <span><i class="calendar-dot progress-dot"></i>In progress</span>
+                    <span><i class="calendar-dot completed-dot"></i>Completed</span>
+                </div>
+                <div class="calendar-filters" role="group" aria-label="Filter calendar by assignment status">
+                    <button type="button" class="calendar-filter active" data-calendar-filter="All" aria-pressed="true">All</button>
+                    <button type="button" class="calendar-filter" data-calendar-filter="Pending" aria-pressed="false">Pending</button>
+                    <button type="button" class="calendar-filter" data-calendar-filter="In Progress" aria-pressed="false">In Progress</button>
+                    <button type="button" class="calendar-filter" data-calendar-filter="Completed" aria-pressed="false">Completed</button>
+                </div>
+                <div class="calendar-weekdays" aria-hidden="true">
+                    <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+                </div>
+                <div id="calendar-grid" class="calendar-grid" aria-label="Monthly assignment calendar"></div>
+            </section>
 
-            <section class="card">
+            <section class="card calendar-deadlines-card">
+                <div class="section-head">
+                    <div>
+                        <small>WHAT'S NEXT</small>
+                        <h2>Upcoming deadlines</h2>
+                    </div>
+                    <span id="calendar-deadline-count" class="count-pill">0</span>
+                </div>
+                <div id="calendar-overdue-deadlines" class="deadline-overdue-list"></div>
+                <div id="calendar-upcoming-deadlines" class="deadline-list">
+                    <p class="empty">No upcoming deadlines. You're all caught up!</p>
+                </div>
+            </section>
+            </div>
+
+            <section class="card selected-day-card">
+                <div class="section-head">
+                    <div>
+                        <small>SELECTED DATE</small>
+                        <h2 id="selected-date-label">Assignments</h2>
+                    </div>
+                    <button type="button" class="primary" id="calendar-add">＋ Add assignment</button>
+                </div>
+                <div id="selected-day-assignments" class="list">
+                    <p class="empty">Select a date to view its assignments.</p>
+                </div>
+            </section>
+        </div>
+
+
+        <div id="courses-page" class="page hide">
+<section class="card">
 
                 <div class="section-head">
                     <div>
@@ -332,6 +487,11 @@
                 </select>
             </label>
 
+            <label>
+                Description <small>(optional)</small>
+                <textarea id="assignment-description" rows="3" maxlength="2000" placeholder="Add instructions or notes"></textarea>
+            </label>
+
             <div class="two">
 
                 <label>
@@ -349,6 +509,15 @@
                 </label>
 
             </div>
+
+            <label>
+                Status
+                <select id="assignment-status">
+                    <option>Pending</option>
+                    <option>In Progress</option>
+                    <option>Completed</option>
+                </select>
+            </label>
 
         </div>
 
@@ -387,7 +556,32 @@
 </dialog>
 
 
-<div id="toast" role="status"></div>
+
+<dialog id="assignment-detail-dialog" class="detail-dialog">
+    <div class="section-head">
+        <div>
+            <small>ASSIGNMENT DETAILS</small>
+            <h2 id="detail-title">Assignment</h2>
+        </div>
+        <button type="button" id="close-detail-dialog" class="close" aria-label="Close assignment details">×</button>
+    </div>
+    <div class="detail-meta">
+        <div><span>Course</span><strong id="detail-course">—</strong></div>
+        <div><span>Due date</span><strong id="detail-due">—</strong></div>
+        <div><span>Priority</span><strong id="detail-priority">—</strong></div>
+        <div><span>Status</span><strong id="detail-status">—</strong></div>
+    </div>
+    <section class="detail-description-wrap">
+        <h3>Description</h3>
+        <p id="detail-description">No description provided.</p>
+    </section>
+    <div class="actions">
+        <button type="button" class="secondary" id="close-detail-secondary">Close</button>
+        <button type="button" class="primary" id="detail-edit">Edit assignment</button>
+    </div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
 <script src="/js/app.js"></script>
 
